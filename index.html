@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Rent, electricity, gas and water bills for every property in one place.">
-<meta name="theme-color" content="#f5ead8">
+<meta name="theme-color" content="#F9F5EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -30,32 +30,32 @@
    as one brand.
    ═══════════════════════════════════════════════════════════════════ */
 :root{
-  --color-bg:#f5ead8;
-  --color-surface:#ebddc5;
-  --color-text:#201e1d;
-  --color-accent:#c67139;
-  --color-accent-2:#7a8a5e;
-  --color-divider:color-mix(in srgb,#201e1d 16%,transparent);
+  --color-bg:#F9F5EE;
+  --color-surface:#FFFFFF;
+  --color-text:#2A1A0C;
+  --color-accent:#7C2D12;
+  --color-accent-2:#C59B4E;
+  --color-divider:color-mix(in srgb,#2A1A0C 16%,transparent);
 
-  --color-neutral-100:#f9f4ed; --color-neutral-200:#eee7db; --color-neutral-300:#dcd3c4;
-  --color-neutral-400:#c0b6a5; --color-neutral-500:#a19786; --color-neutral-600:#82796a;
-  --color-neutral-700:#645c50; --color-neutral-800:#474238; --color-neutral-900:#2e2b25;
+  --color-neutral-100:#FCF9F4; --color-neutral-200:#eee7db; --color-neutral-300:#dcd3c4;
+  --color-neutral-400:#DAC6A6; --color-neutral-500:#a19786; --color-neutral-600:#82796a;
+  --color-neutral-700:#5C4733; --color-neutral-800:#474238; --color-neutral-900:#3C260E;
 
-  --color-accent-100:#fff2eb; --color-accent-200:#ffe1d0; --color-accent-300:#ffc6a5;
-  --color-accent-400:#f6a06b; --color-accent-500:#d67f48; --color-accent-600:#b2622d;
-  --color-accent-700:#8c491a; --color-accent-800:#643312; --color-accent-900:#402310;
+  --color-accent-100:#F7EFE2; --color-accent-200:#FADFD5; --color-accent-300:#F5C2AF;
+  --color-accent-400:#C4562A; --color-accent-500:#D66E48; --color-accent-600:#B2502D;
+  --color-accent-700:#5E200B; --color-accent-800:#642812; --color-accent-900:#401D10;
 
-  --color-accent-2-100:#f0fae1; --color-accent-2-200:#e1eecc; --color-accent-2-300:#ccdbb2;
-  --color-accent-2-400:#aebf92; --color-accent-2-500:#8fa073; --color-accent-2-600:#728157;
-  --color-accent-2-700:#56633f; --color-accent-2-800:#3d472b; --color-accent-2-900:#272e1b;
+  --color-accent-2-100:#F6EBDB; --color-accent-2-200:#EEE2CC; --color-accent-2-300:#DBCCB2;
+  --color-accent-2-400:#E0C28C; --color-accent-2-500:#D6B074; --color-accent-2-600:#8C754C;
+  --color-accent-2-700:#8A4517; --color-accent-2-800:#4A3E28; --color-accent-2-900:#2F271A;
 
   --color-alert:#b8402a; --color-alert-100:#ffe3db; --color-alert-700:#8a2a17;
 
   /* utility kinds, kept in the same earthy family */
   --k-rent:var(--color-accent-2);   --k-rent-bg:var(--color-accent-2-100); --k-rent-fg:var(--color-accent-2-700);
   --k-elec:var(--color-accent);     --k-elec-bg:var(--color-accent-100);   --k-elec-fg:var(--color-accent-700);
-  --k-gas:#c9962e;                  --k-gas-bg:#fbf0d4;                    --k-gas-fg:#7d5a12;
-  --k-water:#5f8a8b;                --k-water-bg:#e3efee;                  --k-water-fg:#355c5d;
+  --k-gas:#B4701F;                  --k-gas-bg:#FBEBD6;                    --k-gas-fg:#7A4A10;
+  --k-water:#986552;                --k-water-bg:#EFEBE3;                  --k-water-fg:#5F3F33;
 
   --font-heading:"Caprasimo",Georgia,"Times New Roman",serif;
   --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -64,9 +64,9 @@
   --space-4:17.6px; --space-6:26.4px; --space-8:35.2px;
   --radius-sm:8px; --radius-md:16px; --radius-lg:28px;
 
-  --shadow-sm:0 1px 2px color-mix(in srgb,#2e2b25 14%,transparent);
-  --shadow-md:0 3px 10px color-mix(in srgb,#2e2b25 16%,transparent);
-  --shadow-lg:0 12px 32px color-mix(in srgb,#2e2b25 22%,transparent);
+  --shadow-sm:0 1px 2px color-mix(in srgb,#3C260E 14%,transparent);
+  --shadow-md:0 3px 10px color-mix(in srgb,#3C260E 16%,transparent);
+  --shadow-lg:0 12px 32px color-mix(in srgb,#3C260E 22%,transparent);
 
   --ease:cubic-bezier(.22,1,.36,1);
   --bar-h:66px;
@@ -75,22 +75,22 @@
   color-scheme:light;
 }
 html[data-theme="dark"]{
-  --color-bg:#191614; --color-surface:#241f1c; --color-text:#f4ebdd;
-  --color-divider:color-mix(in srgb,#f4ebdd 18%,transparent);
-  --color-neutral-100:#211d1a; --color-neutral-200:#2b2622; --color-neutral-300:#3b342d;
-  --color-neutral-400:#544c42; --color-neutral-500:#7d7365; --color-neutral-600:#a89c8a;
-  --color-neutral-700:#c8bcaa; --color-neutral-800:#e0d5c3; --color-neutral-900:#f4ebdd;
-  --color-accent:#d9834b;
-  --color-accent-100:#33231a; --color-accent-200:#432d20; --color-accent-300:#5c3d29;
-  --color-accent-400:#8a5a33; --color-accent-500:#b5743f; --color-accent-600:#d0894f;
-  --color-accent-700:#eba86f; --color-accent-800:#f6c79b; --color-accent-900:#fde3c8;
-  --color-accent-2:#8fa073;
-  --color-accent-2-100:#22271b; --color-accent-2-200:#2e3524; --color-accent-2-300:#3f4931;
-  --color-accent-2-400:#5b6a45; --color-accent-2-500:#788a5c; --color-accent-2-600:#93a678;
-  --color-accent-2-700:#b3c496; --color-accent-2-800:#cfdcb6; --color-accent-2-900:#e6efd6;
+  --color-bg:#0E0906; --color-surface:#241f1c; --color-text:#F5ECDD;
+  --color-divider:color-mix(in srgb,#F5ECDD 18%,transparent);
+  --color-neutral-100:#18110A; --color-neutral-200:#2b2622; --color-neutral-300:#3b342d;
+  --color-neutral-400:#48351F; --color-neutral-500:#7d7365; --color-neutral-600:#a89c8a;
+  --color-neutral-700:#D8C6AA; --color-neutral-800:#e0d5c3; --color-neutral-900:#F5ECDD;
+  --color-accent:#C4562A;
+  --color-accent-100:#281C12; --color-accent-200:#432d20; --color-accent-300:#5c3d29;
+  --color-accent-400:#823012; --color-accent-500:#BD5B37; --color-accent-600:#D0714F;
+  --color-accent-700:#E3C792; --color-accent-800:#f6c79b; --color-accent-900:#fde3c8;
+  --color-accent-2:#D6B074;
+  --color-accent-2-100:#2A1F15; --color-accent-2-200:#3A301F; --color-accent-2-300:#4F422B;
+  --color-accent-2-400:#8A6A35; --color-accent-2-500:#957C50; --color-accent-2-600:#B1986D;
+  --color-accent-2-700:#E8CD96; --color-accent-2-800:#DCCEB6; --color-accent-2-900:#EFE6D6;
   --color-alert:#e8674a; --color-alert-100:#3a1d16; --color-alert-700:#ff9e86;
-  --k-gas:#dcae4a; --k-gas-bg:#30260f; --k-gas-fg:#f0cf83;
-  --k-water:#7fb0b1; --k-water-bg:#16282a; --k-water-fg:#a9d3d3;
+  --k-gas:#D9924A; --k-gas-bg:#33230F; --k-gas-fg:#F0C48A;
+  --k-water:#B29F7E; --k-water-bg:#2B1E15; --k-water-fg:#D3C4A9;
   --shadow-sm:0 1px 2px rgba(0,0,0,.5);
   --shadow-md:0 3px 10px rgba(0,0,0,.55);
   --shadow-lg:0 12px 32px rgba(0,0,0,.62);
@@ -271,8 +271,8 @@ main{position:relative;z-index:1;padding:0 var(--space-4) calc(var(--bar-h) + va
 .av.c0{background:linear-gradient(140deg,var(--color-accent-400),var(--color-accent-700));}
 .av.c1{background:linear-gradient(140deg,var(--color-accent-2-400),var(--color-accent-2-700));}
 .av.c2{background:linear-gradient(140deg,#e0b65a,#94681a);}
-.av.c3{background:linear-gradient(140deg,#86b0b0,#3f6b6c);}
-.av.c4{background:linear-gradient(140deg,#d98a6a,#8a3d24);}
+.av.c3{background:linear-gradient(140deg,#B4A282,#6F4A3C);}
+.av.c4{background:linear-gradient(140deg,#D9886A,#8a3d24);}
 .pinfo{flex:1;min-width:0;}
 .pinfo b{display:block;font-family:var(--font-heading);font-weight:400;font-size:18px;line-height:1.15;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -964,7 +964,7 @@ function applyTheme(){
   document.documentElement.setAttribute("data-theme", dark?"dark":"light");
   var tc=document.querySelector('meta[name="theme-color"]');
   if(!tc){ tc=document.createElement("meta"); tc.name="theme-color"; document.head.appendChild(tc); }
-  tc.setAttribute("content", dark?"#191614":"#f5ead8");
+  tc.setAttribute("content", dark?"#0E0906":"#F9F5EE");
 }
 if(MQ){ var onMQ=function(){ if(SET().theme==="system"){ applyTheme(); } };
   if(MQ.addEventListener) MQ.addEventListener("change",onMQ); else if(MQ.addListener) MQ.addListener(onMQ); }
@@ -1406,8 +1406,8 @@ function vSettings(){
     '<span class="chev">'+sv(IC.chev,15,2.6)+'</span></button></div>';
 
   o+='<div class="glabel">Appearance</div><div class="group"><div class="themes">'+
-    [["system","System","#f5ead8","#191614"],["light","Light","#f5ead8","#ebddc5"],["dark","Dark","#191614","#241f1c"]].map(function(t){
-      return '<button class="'+(s.theme===t[0]?'on':'')+'" data-theme-set="'+t[0]+'"><span class="sw"><i style="background:'+t[2]+'"></i><i style="background:'+t[3]+'"></i><i style="background:#c67139;flex:.5"></i><i style="background:#7a8a5e;flex:.5"></i></span>'+t[1]+'</button>';
+    [["system","System","#F9F5EE","#0E0906"],["light","Light","#F9F5EE","#FFFFFF"],["dark","Dark","#0E0906","#241f1c"]].map(function(t){
+      return '<button class="'+(s.theme===t[0]?'on':'')+'" data-theme-set="'+t[0]+'"><span class="sw"><i style="background:'+t[2]+'"></i><i style="background:'+t[3]+'"></i><i style="background:#7C2D12;flex:.5"></i><i style="background:#C59B4E;flex:.5"></i></span>'+t[1]+'</button>';
     }).join("")+'</div></div>';
 
   o+='<div class="glabel">Register</div><div class="group">'+
