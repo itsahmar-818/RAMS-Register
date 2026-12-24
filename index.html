@@ -596,6 +596,21 @@ textarea.input{border-radius:var(--radius-md);min-height:110px;font-size:13px;fo
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;}
 }
+/* v7: shorter hero, paid tick, receipt picture */
+.hero{padding-top:12px;padding-bottom:12px}
+.hero .mswitch{margin-top:10px}
+.hero .mrow{margin-top:10px}
+.hero .gauge{width:88px;height:88px}
+.hero .hamt{font-size:30px}
+.tickpop{position:fixed;left:50%;top:42%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;z-index:120;
+  display:grid;place-items:center;background:var(--color-accent-2);color:#fff;pointer-events:none;
+  box-shadow:0 12px 32px rgba(0,0,0,.25);animation:tickPop .9s ease forwards}
+@keyframes tickPop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.08)}40%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.92)}}
+.rcimg{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:14px;margin:4px 0 12px}
+.newli{display:flex;gap:12px;margin-top:14px;align-items:flex-start}
+.newli i{font-style:normal;font-size:22px}
+.newli b{display:block}
+.newli span span{font-size:13px;color:var(--color-neutral-700)}
 </style>
 </head>
 <body>
@@ -1096,6 +1111,72 @@ function vEmpty(){
       '<div><i>2</i><p><b>Meters.</b> Add every electricity, gas and water connection with its reference number.</p></div>'+
       '<div><i>3</i><p><b>Every month.</b> Tap the circle to mark the rent and each bill as paid.</p></div>'+
     '</div></div>';
+}
+
+function tickPop(){
+  var old=document.querySelectorAll(".tickpop"); for(var i=0;i<old.length;i++) old[i].remove();
+  var d=document.createElement("div"); d.className="tickpop"; d.setAttribute("aria-hidden","true");
+  d.innerHTML=sv(IC.tick,44,3); document.body.appendChild(d); setTimeout(function(){ d.remove(); },950);
+}
+
+/* Receipt drawn as a picture, so it can be sent like a photo. */
+function receiptCanvas(h,mk){
+  var rec=pick(peek(mk,h.id),"rent"), amount=amtOf(h,{key:"rent"},rec,mk);
+  var c=document.createElement("canvas"); c.width=1080; c.height=1150;
+  var x=c.getContext("2d"), F="Arial, sans-serif";
+  function fit(t,size,weight,maxW){ do{ x.font=weight+" "+size+"px "+F; size-=2; }while(x.measureText(t).width>maxW && size>18); }
+  function text(t,px,py,size,weight,color,align,maxW){ t=String(t); fit(t,size,weight,maxW||900); x.fillStyle=color; x.textAlign=align||"left"; x.fillText(t,px,py); }
+  x.fillStyle="#f5ead8"; x.fillRect(0,0,1080,1150);
+  x.fillStyle="#fffaf2"; x.fillRect(60,60,960,1030);
+  x.fillStyle="#c67139"; x.fillRect(60,60,960,190);
+  text("RENT RECEIPT",540,155,64,"bold","#fffaf2","center");
+  text(mName(mk),540,215,36,"normal","#fffaf2","center");
+  text("Amount received",540,340,34,"normal","#645c50","center");
+  text(rs(amount),540,450,110,"bold","#201e1d","center");
+  var rows=[["Tenant",getP(h,"tenant.name")||"-"],["Property",h.name||"-"],["Paid on",rec.paidOn?dLong(rec.paidOn):dLong(today())]];
+  if(SET().owner) rows.push(["Received by",SET().owner]);
+  rows.forEach(function(r,i){
+    var y=590+i*90;
+    text(r[0],130,y,34,"normal","#645c50","left",300);
+    text(r[1],950,y,38,"bold","#201e1d","right",540);
+    x.fillStyle="#dcd3c4"; x.fillRect(130,y+30,820,2);
+  });
+  x.strokeStyle="#56633f"; x.lineWidth=8; x.strokeRect(390,950,300,90);
+  text("PAID",540,1014,56,"bold","#56633f","center");
+  return c;
+}
+var RCPT=null;
+function receiptSheet(h){
+  var mk=S.month, c=receiptCanvas(h,mk);
+  var amount=amtOf(h,{key:"rent"},pick(peek(mk,h.id),"rent"),mk);
+  RCPT={url:c.toDataURL("image/png"), name:"receipt-"+mk+".png", file:null,
+      wa:"https://wa.me/"+waNum(getP(h,"tenant.phone"))+"?text="+encodeURIComponent(fillTpl(SET().tplReceipt,h,amount,mk))};
+  c.toBlob(function(b){ if(b && RCPT){ try{ RCPT.file=new File([b],RCPT.name,{type:"image/png"}); }catch(e){} } },"image/png");
+  openSheet('<div class="shd"><div><small>'+esc(h.name)+'</small><h3>Receipt</h3></div></div>'+
+    '<img class="rcimg" alt="Rent receipt" src="'+RCPT.url+'">'+
+    '<div class="brow"><button class="btn btn-ghost" data-rctext="1">Text only</button>'+
+    '<button class="btn btn-primary" data-rcshare="1">Share picture</button></div>');
+}
+function shareReceipt(){
+  if(!RCPT) return;
+  var f=RCPT.file;
+  if(f && navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(function(){}); return; }
+  var a=document.createElement("a"); a.href=RCPT.url; a.download=RCPT.name; document.body.appendChild(a); a.click(); a.remove();
+  toast("Picture saved");
+}
+
+/* Told once after an update, only to someone already using the register. */
+function whatsNew(){
+  var K="kiraya-seen-ver";
+  try{ if(localStorage.getItem(K)==="7") return; }catch(e){ return; }
+  if(!D.houses.length || document.getElementById("sh")) return;
+  try{ localStorage.setItem(K,"7"); }catch(e){}
+  function li(i,t,d){ return '<div class="newli"><i>'+i+'</i><span><b>'+t+'</b><span>'+d+'</span></span></div>'; }
+  openSheet('<div class="shd"><div><h3>What’s new ✨</h3></div></div>'+
+    li("🧾","Receipt as a picture","Tap Receipt and share it like a photo.")+
+    li("✅","Paid tick","A big tick when you mark something paid.")+
+    li("📏","Shorter top card","Your properties show up sooner.")+
+    '<div class="brow" style="margin-top:20px"><button class="btn btn-primary" style="flex:1" data-close="1">Got it</button></div>');
 }
 
 function vHero(){
@@ -1886,6 +1967,9 @@ document.addEventListener("click",function(e){
     save(); render();
     var nb=document.querySelector('[data-tick="'+p[0]+'|'+p[1]+'"]'); if(nb) nb.classList.add("pop");
     var itm=h?itemOf(h,p[1]):null;
+    if(it.paid) tickPop();
+    var mt=it.paid?monthTotals(mk):null;
+    if(mt && mt.total && !mt.owed) setTimeout(function(){ toast("🎉 "+mOnly(mk)+" fully collected"); },1400);
     toast((itm?itm.name:"Item")+(it.paid?" marked paid":" marked unpaid"),function(){
       var cur=ensure(mk,p[0],p[1]); for(var k in before) cur[k]=before[k]; save(); render();
     });
@@ -1956,11 +2040,15 @@ document.addEventListener("click",function(e){
   if((n=t.closest("[data-remind]")) || (n=t.closest("[data-receipt]"))){
     var isR=n.hasAttribute("data-receipt");
     var rh=houseById(n.getAttribute(isR?"data-receipt":"data-remind")); if(!rh) return;
+    if(isR){ receiptSheet(rh); return; }
     var amount=amtOf(rh,{key:"rent"},pick(peek(S.month,rh.id),"rent"),S.month);
-    var msg=fillTpl(isR?SET().tplReceipt:SET().tplRemind, rh, amount, S.month);
+    var msg=fillTpl(SET().tplRemind, rh, amount, S.month);
     window.open("https://wa.me/"+waNum(getP(rh,"tenant.phone"))+"?text="+encodeURIComponent(msg),"_blank","noopener");
     return;
   }
+
+  if(t.closest("[data-rcshare]")){ shareReceipt(); return; }
+  if(t.closest("[data-rctext]")){ if(RCPT) window.open(RCPT.wa,"_blank","noopener"); return; }
 
   if((n=t.closest("[data-act]"))){
     var act=n.getAttribute("data-act");
@@ -2023,6 +2111,7 @@ window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); 
 window.addEventListener("appinstalled", function(){ INSTALL.p=null; render(); toast("Installed — find the icon on your home screen"); });
 
 render();
+setTimeout(whatsNew,1800);
 })();
 </script>
 </body>
