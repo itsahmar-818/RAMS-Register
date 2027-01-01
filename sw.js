@@ -1,7 +1,7 @@
 /* Kiraya Register — offline cache */
 /* Bump this version on every release. */
-var CACHE = "kiraya-register-v8";
-var SHELL = ["./","./index.html","./manifest.webmanifest",
+var CACHE = "kiraya-register-v9";
+var SHELL = ["./","./index.html","./inter.woff2","./manifest.webmanifest",
              "./icon-192.png","./icon-512.png","./icon-512-maskable.png","./apple-touch-icon.png"];
 
 self.addEventListener("install", function(e){
